@@ -1,0 +1,45 @@
+data:
+  corpus: JazzSAMBA
+  dataset_root: data/JazzSAMBA
+  catalog: data/JazzSAMBA/songs.csv
+  input_jsonl: artifacts/data/windows.jsonl
+  labels_jsonl: artifacts/labels/windows.jsonl
+  seed_seconds: 5.0
+  continuation_seconds: 10.0
+  split_fractions: {train: 0.8, validation: 0.1, test: 0.1}
+  split_seed: 42
+labeling:
+  grid_hz: 50
+  onset_match_seconds: 0.025
+  division_tolerance_seconds: 0.035
+  divisions_per_beat: {beat: 1, eighth: 2, triplet: 3, sixteenth: 4}
+  interval_history: 12
+  min_interval_seconds: 0.08
+  max_interval_seconds: 2.0
+  projection_decay: 0.82
+  kernel_seconds: 0.035
+  minimum_contribution: 0.000001
+  expected_threshold: 0.65
+  surprise_threshold: 0.25
+backbone:
+  name: YuE2
+  source: https://github.com/multimodal-art-projection/YuE
+  checkpoint_path: checkpoints/yue2
+training:
+  seed: 42
+  fine_tune:
+    strategy: lora
+    output: outputs/fine_tune
+    rank: 8
+    alpha: 16
+    learning_rate: 0.0001
+    batch_size: 2
+    epochs: 3
+  knowledge_distillation:
+    teacher_cache: artifacts/teacher
+    output: outputs/distillation
+    student: {layers: 4, hidden_size: 256, attention_heads: 4}
+    learning_rate: 0.0003
+    batch_size: 8
+    epochs: 8
+    loss_weights: {observed_continuation: 0.7, teacher_continuation: 0.3}

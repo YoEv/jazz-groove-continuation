@@ -1,0 +1,15 @@
+/data/
+/artifacts/
+/checkpoints/
+/outputs/
+/.venv/
+__pycache__/
+*.wav
+*.flac
+*.mp3
+*.mid
+*.midi
+*.pt
+*.ckpt
+*.safetensors
+.env

@@ -22,48 +22,13 @@ Use `--device cpu` for a slower smoke test. The first launch downloads and loads
 
 Use a loopback service on the same machine as Max. If the model runs on a different computer, forward the service port over the team's existing authenticated SSH connection, for example `ssh -N -L 8765:127.0.0.1:8765 your-gpu-host`. The service binds to loopback and expects a single local client.
 
-## Expanded student checkpoint
+## KD004 listening result
 
-The independently verified KD004 release uses the selected step 3072 checkpoint.
-It processed 6,144 new training windows across 60 compositions, excluding all
-1,408 windows from the earlier student runs. On 24 fixed validation windows,
-its composition-average NLL improved from 4.043 to 3.805, with improvements on
-all eight compositions. Blue Skies improved from 4.602 to 4.313.
-
-The complete, verified model package is on Beluga at:
-
-```text
-/home/evev/jazz-groove-pilot-20261203/artifacts/hf-jazz-groove-student-kd004-001
-```
-
-With authorized Beluga access, start the service on the same machine as that
-folder:
-
-```bash
-cd /home/evev/jazz-groove-pilot-20261203
-envs/policy-cpu-4576/bin/python serve_student.py \
-  --model artifacts/hf-jazz-groove-student-kd004-001 --device cpu --port 8765
-```
-
-From the Live machine, forward the loopback port as described above and keep
-the same existing `GET /health` and `POST /generate` requests. For an approved
-copy on a separate CUDA machine, pass its package directory:
-
-```bash
-python serve_student.py --model /path/to/jazz-groove-student-kd004 --device cuda --port 8765
-```
-
-The handoff contains a 1.21 GB SafeTensors checkpoint plus model configuration
-and tokenizer files. Verify `model.safetensors` against SHA-256
-`9277e005f753ca5e6a20c0a0c21566d6b763006233a5bf56591f94acede0d23c`.
-A loopback WAV request using the Blue Skies seed returned 320,000 finite mono
-samples at 32 kHz on Beluga CPU in 43.9 seconds. With the model already loaded,
-the RTX 4090 generated and decoded the three 10-second examples in 6.4–6.7
-seconds each. The API requires the complete five-second input before generation.
-
-[Matched audio comparison](https://jazz-groove-student-listening.evevstudio.chatgpt.site/compare/).
-[Validation audit](artifacts/review-metadata/musicgen-student-kd-004/independent-audit.json).
-[WAV API smoke result](artifacts/review-metadata/musicgen-student-kd-004/interface-smoke.json).
+KD004 failed the sustained-audio check on all three matched continuations.
+Its lower codec NLL was measured on recorded prefixes. The free-running
+student produced near-silent tails. KD640 remains the interface checkpoint.
+The [three-way listening comparison](https://jazz-groove-student-listening.evevstudio.chatgpt.site/compare/)
+is useful for diagnosing the rejected run.
 
 ## WAV contract
 

@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "device": "cpu",
+  "inference_seconds": 43.923,
+  "input_seconds": 5,
+  "output_seconds": 10,
+  "output_frames": 320000,
+  "sample_rate": 32000,
+  "channels": 1
+}

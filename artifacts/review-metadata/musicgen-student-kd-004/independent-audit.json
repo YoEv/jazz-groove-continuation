@@ -1,0 +1,105 @@
+{
+  "status": "passed",
+  "checked_updates": 3072,
+  "new_windows": 6144,
+  "train_songs": 60,
+  "selected_step": 3072,
+  "selected_checkpoint_new_windows": 6144,
+  "validation_trace": [
+    {
+      "step": 384,
+      "macro_nll": 3.8945234914620714,
+      "eligible": true,
+      "regressed_song_ids": []
+    },
+    {
+      "step": 768,
+      "macro_nll": 3.8623128135999045,
+      "eligible": true,
+      "regressed_song_ids": []
+    },
+    {
+      "step": 1152,
+      "macro_nll": 3.9105475445588427,
+      "eligible": false,
+      "regressed_song_ids": [
+        67
+      ]
+    },
+    {
+      "step": 1536,
+      "macro_nll": 3.9361324111620584,
+      "eligible": false,
+      "regressed_song_ids": [
+        57,
+        60,
+        67
+      ]
+    },
+    {
+      "step": 1920,
+      "macro_nll": 3.8965130746364594,
+      "eligible": false,
+      "regressed_song_ids": [
+        67
+      ]
+    },
+    {
+      "step": 2304,
+      "macro_nll": 3.8348942399024963,
+      "eligible": true,
+      "regressed_song_ids": []
+    },
+    {
+      "step": 2688,
+      "macro_nll": 3.8697384993235273,
+      "eligible": true,
+      "regressed_song_ids": []
+    },
+    {
+      "step": 3072,
+      "macro_nll": 3.804624815781911,
+      "eligible": true,
+      "regressed_song_ids": []
+    }
+  ],
+  "initial_nll": 4.042852848768234,
+  "selected_nll": 3.804624815781911,
+  "nll_by_song": {
+    "5": {
+      "before": 4.581699212392171,
+      "after": 4.362181186676025
+    },
+    "8": {
+      "before": 4.601647059122722,
+      "after": 4.312667687733968
+    },
+    "20": {
+      "before": 4.5302534103393555,
+      "after": 4.157049099604289
+    },
+    "24": {
+      "before": 4.3536999225616455,
+      "after": 4.0499318440755205
+    },
+    "40": {
+      "before": 4.534933567047119,
+      "after": 4.28035831451416
+    },
+    "57": {
+      "before": 3.3588690757751465,
+      "after": 3.2280388673146567
+    },
+    "60": {
+      "before": 2.986346165339152,
+      "after": 2.8267555236816406
+    },
+    "67": {
+      "before": 3.395374377568563,
+      "after": 3.2200160026550293
+    }
+  },
+  "validation_compositions_improved": 8,
+  "validated_teacher_and_student_waves": 6,
+  "musicgen_rl_updates": 0
+}

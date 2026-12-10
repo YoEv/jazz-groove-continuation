@@ -53,7 +53,7 @@ alignment measure different behavior; their validation selections differ.
 
 ## Temperature comparison on additional tunes
 
-Six additional examples appear on the generalization page; only three are
+Six additional examples appear on the Listening Analysis page; only three are
 held out (`val` or `test`). Aggregate held-out scores exclude the other three.
 At fixed weights, input, and sampling seed 42:
 

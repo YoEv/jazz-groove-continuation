@@ -9,7 +9,7 @@ MusicGen Small student trained with guidance from an adapted Large teacher.
 | Start here | Link |
 |---|---|
 | Compare all eight conditions and their beat scores | [Experiment website](https://jazz-groove-continuation-study.evevstudio.chatgpt.site/) |
-| Compare temperatures 1.00 and 0.90 on additional tunes | [Generalization examples](https://jazz-groove-continuation-study.evevstudio.chatgpt.site/generalization/) |
+| Compare temperatures 1.00 and 0.90 on additional tunes | [Listening Analysis](https://jazz-groove-continuation-study.evevstudio.chatgpt.site/generalization/) |
 | Download the selected weights | [KD200 on Hugging Face](https://huggingface.co/Dev4IC/jazz-groove-small-kd200) |
 | Rebuild data, train, distill, export, and evaluate | [Reproduction guide](docs/REPRODUCING.md) |
 | Website contents and interpretation | [Website guide](docs/WEBSITE.md) |

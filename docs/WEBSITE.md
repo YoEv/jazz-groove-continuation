@@ -8,7 +8,7 @@ same five-second opening. The “Play from 0:05” button starts at the continua
 Drums-only and bass-only clips belong to the separate-output teacher.
 The page shows seed-predicted, chart-derived, and detector-estimated beat grids.
 
-The **Generalization** page compares temperatures 1.00 and 0.90 at fixed weights
+The **Listening Analysis** page compares temperatures 1.00 and 0.90 at fixed weights
 and sampling seed 42. Its six tunes contain three training demonstrations and
 three held-out examples. Use the held-out filter for evaluation; an average over
 all six is not a held-out result. Drum/onset displays are detector estimates,

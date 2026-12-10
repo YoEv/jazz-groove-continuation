@@ -23,11 +23,11 @@ def main():
     data = json.loads((ROOT / "release/results/validation.json").read_text())
     print("Validation: eight compositions, one window and one draw per composition\n")
     table(data["songs"], lambda song, arm: song["versions"][arm])
-    data = json.loads((ROOT / "release/results/generalization.json").read_text())
+    data = json.loads((ROOT / "release/results/listening-analysis.json").read_text())
     heldout = [song for song in data["songs"] if song["split"] in data["held_out_splits"]]
     assert len(heldout) == 3
     for index, temperature in enumerate(data["temperatures"]):
-        print(f"\nGeneralization: three held-out tracks, temperature {temperature}\n")
+        print(f"\nListening Analysis: three held-out tracks, temperature {temperature}\n")
         keys = dict(zip(ARMS, ("0", "1", "2", "3", "4", "5", "6", "distilled")))
         table(heldout, lambda song, arm: song["models"][keys[arm]][index])
 

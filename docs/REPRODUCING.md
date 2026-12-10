@@ -174,7 +174,7 @@ To score newly trained conditions, use the same evaluator functions in
 `ops/evaluate_groove_pilot.py` on your rendered WAVs with the same fixed IDs;
 the historical-download command intentionally rejects modified audio.
 `python scripts/summarize_results.py` separately recomputes aggregate tables
-from saved per-clip scores. For generalization it selects only the three
+from saved per-clip scores. For Listening Analysis it selects only the three
 `val`/`test` tunes; the other three are training demonstrations.
 
 ## Verification scope

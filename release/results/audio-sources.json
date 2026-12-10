@@ -1,0 +1,322 @@
+[
+  {
+    "file": "1-uniform.wav",
+    "sha256": "a16cef31d60060f73bde974885be88e3e5bb5f31f676c40ff90d569f28aa4cd7",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/1-uniform.wav"
+  },
+  {
+    "file": "1-weighted.wav",
+    "sha256": "855ff605b054190ea9d5cb185ccebc98911090e3298665a73da5a561f18a3113",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/1-weighted.wav"
+  },
+  {
+    "file": "1-mix.wav",
+    "sha256": "6ce13b3d74f00a9b51c0573ad28f9366795ac0fa7dff4b8aeb1152f6b33b354a",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/1-mix.wav"
+  },
+  {
+    "file": "1-mixed.wav",
+    "sha256": "ac676c7f8696e2d19292ef73c18690088d03cbb447fd1ad2d540eac7818e38e2",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/1-mixed.wav"
+  },
+  {
+    "file": "1-continued.wav",
+    "sha256": "31f8c465f520f8ae538678565b8a07bbab6d32f86a2f4e6ec455bda0c0b25c9b",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/1-continued.wav"
+  },
+  {
+    "file": "1-onset.wav",
+    "sha256": "29a678884026be6952887ba6200cb12503377d5dc275e80fc2a48ce8165a0a64",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/1-onset.wav"
+  },
+  {
+    "file": "1-small-continued.wav",
+    "sha256": "52a56f17c2e5298340564c73aafc9edf10ee4f843a06cab82d03343ab02b02db",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/1-small-continued.wav"
+  },
+  {
+    "file": "1-small-distilled.wav",
+    "sha256": "a87c5dabd2d36e549739c48ff8ec6ce8c4b685e423ae3992dff5bcebcd6b53dd",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/1-small-distilled.wav"
+  },
+  {
+    "file": "2-uniform.wav",
+    "sha256": "7bd7b4b68468cf4625c1f1c18c27b5ea613c01236867c99828533ffdd06a56d1",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/2-uniform.wav"
+  },
+  {
+    "file": "2-weighted.wav",
+    "sha256": "799e572e054d891a99ba35afbafea4e8258b2911b932b0323f51018a65eed16d",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/2-weighted.wav"
+  },
+  {
+    "file": "2-mix.wav",
+    "sha256": "e1820354e1a898061c8fcaedb3e4e9a7f209aba9ab3bcb66a55b6fe44c230ae1",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/2-mix.wav"
+  },
+  {
+    "file": "2-mixed.wav",
+    "sha256": "063a582a54398f463d6c8a35f8c2405b062ebfa53bdcd184af986a7c764fa638",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/2-mixed.wav"
+  },
+  {
+    "file": "2-continued.wav",
+    "sha256": "dddcc8f133776014da13dc38d7cafe9bf297088c0e108ebf333e522df745722c",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/2-continued.wav"
+  },
+  {
+    "file": "2-onset.wav",
+    "sha256": "2ed5232ad2e7f50f52ac1cc7f30fb6fccede60171d1ee37fc7fad6a545c06c30",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/2-onset.wav"
+  },
+  {
+    "file": "2-small-continued.wav",
+    "sha256": "df2527e58b82d3c41e464049ea867546717f25726abd73a8a2f3e8518d125a55",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/2-small-continued.wav"
+  },
+  {
+    "file": "2-small-distilled.wav",
+    "sha256": "c9b596aea296e4232086f344fba2891a5edd5987557588ee127d0256183adb76",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/2-small-distilled.wav"
+  },
+  {
+    "file": "3-uniform.wav",
+    "sha256": "e5eb5685b0a2d6aefdad37da069bd179deee4a52ce3fe9424253df406cde6fbc",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/3-uniform.wav"
+  },
+  {
+    "file": "3-weighted.wav",
+    "sha256": "4bf8626556a6e64ec24563523b8fdb266896919de7a98d661702017a683ee0c3",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/3-weighted.wav"
+  },
+  {
+    "file": "3-mix.wav",
+    "sha256": "1a4d263321f79292aef16544448874cc248e86076c6b49c0c86faaecd30b4696",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/3-mix.wav"
+  },
+  {
+    "file": "3-mixed.wav",
+    "sha256": "c71a5cc01955d401c991326073e76ab1a93004363afcc938748609a9204d13a6",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/3-mixed.wav"
+  },
+  {
+    "file": "3-continued.wav",
+    "sha256": "48854454c339a32f67c28bfba0e7463f5c52a5b657999ad5b3fa6ee62caa41d3",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/3-continued.wav"
+  },
+  {
+    "file": "3-onset.wav",
+    "sha256": "71b1eebb54b19ec15961dcc28026eeec18a957628cfaf32829cf2125726bf6f1",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/3-onset.wav"
+  },
+  {
+    "file": "3-small-continued.wav",
+    "sha256": "4f83d294d2ccaf8872bd6cdc35d0b9741619d90072e1842d26651ecc2f6f7b3a",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/3-small-continued.wav"
+  },
+  {
+    "file": "3-small-distilled.wav",
+    "sha256": "82b9add1bf5d38c2427990f7173653ec8accfdeaead79b40bd864db00799a990",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/3-small-distilled.wav"
+  },
+  {
+    "file": "4-uniform.wav",
+    "sha256": "471233c3fee09bc534ece7ca45a609f481b05dc31a2a270a25fcc0614a20d021",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/4-uniform.wav"
+  },
+  {
+    "file": "4-weighted.wav",
+    "sha256": "e60bcd867aa1a8fdfd296186d1cba41ad257e3cf14a043b4c3840e8fd1f24849",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/4-weighted.wav"
+  },
+  {
+    "file": "4-mix.wav",
+    "sha256": "1c0dcec29c7762562b8be97383a4421fba11219fb2fd040061701de746ddc04e",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/4-mix.wav"
+  },
+  {
+    "file": "4-mixed.wav",
+    "sha256": "1e534f3b91ba8b0fa438180fc2f579e2a626260bcf5b9629e3f700002f85d380",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/4-mixed.wav"
+  },
+  {
+    "file": "4-continued.wav",
+    "sha256": "3b676e5acdca09e4b5920ba0d4e8fdd29fbcb5d205029d95c521cbdaf753df17",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/4-continued.wav"
+  },
+  {
+    "file": "4-onset.wav",
+    "sha256": "0cfe8ed7b25f290dde8277128a9b0ec947bb05c7bc4860bb3191c3077ae95cc7",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/4-onset.wav"
+  },
+  {
+    "file": "4-small-continued.wav",
+    "sha256": "0aff4fbef90cfd98c029622018ecd7c2bef819d404d0af25a9e1140d8ceee744",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/4-small-continued.wav"
+  },
+  {
+    "file": "4-small-distilled.wav",
+    "sha256": "644ce27e158eb072785f33c2ba7d036aefaba70740fbb58ec1439fadcf38dce7",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/4-small-distilled.wav"
+  },
+  {
+    "file": "5-uniform.wav",
+    "sha256": "e18478b20e6ab4506d1d3479a5d209a0c23ce6bcb1902da0592a53a724b806b2",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/5-uniform.wav"
+  },
+  {
+    "file": "5-weighted.wav",
+    "sha256": "8a0ad9a51a699f99b459fc6845479c7f37eb94041f1ab23eb7a608ba17e41d96",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/5-weighted.wav"
+  },
+  {
+    "file": "5-mix.wav",
+    "sha256": "b04310536b099cb9fa5b97d277d2d7f41580621ad0f03570c0483a046d285283",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/5-mix.wav"
+  },
+  {
+    "file": "5-mixed.wav",
+    "sha256": "2d5274066c89039f975a90e622c1de3e05bb4e56c987a3c23c67520bbde8d027",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/5-mixed.wav"
+  },
+  {
+    "file": "5-continued.wav",
+    "sha256": "0c0cba48c3d1f3b4f8188723583ec4b8be4569a244abeeaee35cb4a6d372ce1b",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/5-continued.wav"
+  },
+  {
+    "file": "5-onset.wav",
+    "sha256": "f1aeee2ab947b4b9d85e8ba533db6c8de706cad35ff96181bcc27f81276e0633",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/5-onset.wav"
+  },
+  {
+    "file": "5-small-continued.wav",
+    "sha256": "cc1fb1fa64243fcc7b2ef1238dfda5c8ae196c02caa57b13d67b11b2e002e7c6",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/5-small-continued.wav"
+  },
+  {
+    "file": "5-small-distilled.wav",
+    "sha256": "4d89d350b456273ef4c25e793632d833e4033aa387a2991e032dac92ceb01170",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/5-small-distilled.wav"
+  },
+  {
+    "file": "6-uniform.wav",
+    "sha256": "62596169c2be18a96cfa0063d6232681dbe08f48c75a0a1e204302faff99d4fc",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/6-uniform.wav"
+  },
+  {
+    "file": "6-weighted.wav",
+    "sha256": "a4bbacb0f7c5311c8aa97016d8a0dc269d18f3e07810c4f1b4464a7bc144ed5f",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/6-weighted.wav"
+  },
+  {
+    "file": "6-mix.wav",
+    "sha256": "e0a48d53cfbb7fd5015bffd4a57000584e8a9d266aeedb65dda2bc68f50c75a7",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/6-mix.wav"
+  },
+  {
+    "file": "6-mixed.wav",
+    "sha256": "f5d1857ce28b69dfd99de7e8a1bd3898037a70a8f25e7dd29c374b1eb23cb9ba",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/6-mixed.wav"
+  },
+  {
+    "file": "6-continued.wav",
+    "sha256": "77c0209f02a28570d3b699b78ce255d35c19a8fd5f8a740fdbc539664d1541c8",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/6-continued.wav"
+  },
+  {
+    "file": "6-onset.wav",
+    "sha256": "a2e9bb6a9d8f7b7dd49b52d622020b3f598ffd52c11a542ac83ab86dbfb282a2",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/6-onset.wav"
+  },
+  {
+    "file": "6-small-continued.wav",
+    "sha256": "dd5e1380534ba4e0d8eddeefbb64aa0efada53cc09fa147684a6178b1e59e460",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/6-small-continued.wav"
+  },
+  {
+    "file": "6-small-distilled.wav",
+    "sha256": "5a4467d13da5eb6b940b62f9b1aff43c0124086919a00b31e0002631f41fcdb2",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/6-small-distilled.wav"
+  },
+  {
+    "file": "7-uniform.wav",
+    "sha256": "c27d695840e7c4a98c820282c7f25f6b6b1a2364cb3ea819564fe97b51ba3fd0",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/7-uniform.wav"
+  },
+  {
+    "file": "7-weighted.wav",
+    "sha256": "1afe290407dc9732d41ef26f3dd86cb6450a3bf8708b31daa975d2e8bea5d49f",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/7-weighted.wav"
+  },
+  {
+    "file": "7-mix.wav",
+    "sha256": "a99403437832bdab2fecb4bd043f518dfeb135174da5d6409f3e5df5e2c95f6f",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/7-mix.wav"
+  },
+  {
+    "file": "7-mixed.wav",
+    "sha256": "c295ce4f1f088c84507727ecc993d146fc4ada44b3019c838d44d931086d6047",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/7-mixed.wav"
+  },
+  {
+    "file": "7-continued.wav",
+    "sha256": "d40fea9355ea7005d0241a262a2745f97182e882bae1fc7fe9433aa6bb4a3eb0",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/7-continued.wav"
+  },
+  {
+    "file": "7-onset.wav",
+    "sha256": "b8d70c7e07d98e2a0f755054df323be037f5665932e8543e7d009a7e5a29dfcd",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/7-onset.wav"
+  },
+  {
+    "file": "7-small-continued.wav",
+    "sha256": "c38f969dccad8565bc193305904f354a10f016e2c3bc7d438bb9e5f12647aea0",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/7-small-continued.wav"
+  },
+  {
+    "file": "7-small-distilled.wav",
+    "sha256": "6fb246c564b4cd934f32e676e099a9b5aaa9dc6c9159353b95698ca16a868a02",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/7-small-distilled.wav"
+  },
+  {
+    "file": "8-uniform.wav",
+    "sha256": "6ea57f4c6a792ca2c80fe3545aed4453afd7e2aa25b6a87b84b361dc9fd3ccab",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/8-uniform.wav"
+  },
+  {
+    "file": "8-weighted.wav",
+    "sha256": "57dd6c68841cd2cd1620a5819a3616a4aeaa078891feb717cc458ed04a9a12e7",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/8-weighted.wav"
+  },
+  {
+    "file": "8-mix.wav",
+    "sha256": "6ff5b8e540de143b0b66852b0ffa62891adc122d109b69e33259aa346efefafd",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/8-mix.wav"
+  },
+  {
+    "file": "8-mixed.wav",
+    "sha256": "83601194988e83b59ad1f7e96a61688b5672cf45680cdc49faee90a8e7fe4047",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/8-mixed.wav"
+  },
+  {
+    "file": "8-continued.wav",
+    "sha256": "9946b35cdb31543bca45a098182cec3ed37cddd561b00ade6ef63c6a67c90c27",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/8-continued.wav"
+  },
+  {
+    "file": "8-onset.wav",
+    "sha256": "4badc2a049706007b475cb48db230420f46016299d7a226628c4d36b130a5380",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/8-onset.wav"
+  },
+  {
+    "file": "8-small-continued.wav",
+    "sha256": "8876cabb7ce04158d019a02565253f098bb787c58dd866879b5fd26f2440896e",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/8-small-continued.wav"
+  },
+  {
+    "file": "8-small-distilled.wav",
+    "sha256": "c1d79abb3d8af7a3db653a8e0756a6e4c7f794b9045ff85d11c1aa879251fb1c",
+    "url": "https://jazz-groove-continuation-study.evevstudio.chatgpt.site/audio/8-small-distilled.wav"
+  }
+]

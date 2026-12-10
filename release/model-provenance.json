@@ -1,0 +1,46 @@
+{
+  "source_checkpoint_sha256": "06d5bb59b5aeb2805588f13278ec19878927813722d5f4cb5b3dd71fa3c12d1b",
+  "training": {
+    "steps": 200,
+    "seed": 42,
+    "batch": 8,
+    "microbatch": 2,
+    "learning_rate": 1e-05,
+    "rank": 8,
+    "alpha": 16,
+    "kl_weight": 0.1,
+    "loudness_weight": 0.1,
+    "loudness_interval": 8,
+    "loudness_seconds": 2,
+    "save_every": 50,
+    "validation_every": 200,
+    "revision": "4c8334b02c6ec4e8664a91979669a501ec497792",
+    "output": "mono_mix",
+    "rhythm_weights": "max_of_independent_drum_and_bass_v4",
+    "frozen_output_heads": true,
+    "pilot_validation_steps": [
+      50,
+      100
+    ],
+    "max_pilot_nll_regression": 0.2,
+    "model": "facebook/musicgen-small",
+    "warmup_steps": 10,
+    "kd_temperature": 2.0,
+    "kd_weight": 0.25,
+    "kd_teacher_sha256": "fb888891dc8633789795948c14902c62e9482333505d90995f8d592e274f10e5"
+  },
+  "decoder_parameters": 419584000,
+  "total_parameters": 586884674,
+  "adapter_parameters": 4325376,
+  "heldout_macro_nll": 1.986381322145462,
+  "sources": {
+    "training-adapter.safetensors": {
+      "bytes": 17345544,
+      "sha256": "d1cb0386ce9eaf83ded64d2e659758fcb8e23feac6194c389b66042a19254258"
+    },
+    "model.safetensors": {
+      "bytes": 1178059340,
+      "sha256": "a867023e459bed157f13c70bfbc7d1c113f3dd2fc3f8179314986e36255ce246"
+    }
+  }
+}

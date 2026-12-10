@@ -1,0 +1,120 @@
+{
+  "unix": 1796353959.9307218,
+  "official_test_compositions": [
+    7,
+    14,
+    26,
+    33,
+    35,
+    53,
+    63,
+    66
+  ],
+  "historical_evaluation_files": [
+    {
+      "path": "outputs/musicgen-generalization-001/paired_nll.json",
+      "song_ids": [
+        5,
+        8,
+        14,
+        20,
+        24,
+        33,
+        40
+      ],
+      "official_test_ids": [
+        14,
+        33
+      ],
+      "sha256": "eb7dd940dedcfbf6f7ad4e877b3e217cf705be5354cd2115f8a45d872a811479"
+    },
+    {
+      "path": "outputs/musicgen-generalization-001/per_composition.json",
+      "song_ids": [
+        5,
+        8,
+        14,
+        20,
+        24,
+        33,
+        40
+      ],
+      "official_test_ids": [
+        14,
+        33
+      ],
+      "sha256": "a4cff0d331a06a67fdd24dc8b1789db701a9fd0708cebcd84867a319c5eee144"
+    },
+    {
+      "path": "outputs/musicgen-hf-pilot-001/results.jsonl",
+      "song_ids": [
+        5,
+        8,
+        20
+      ],
+      "official_test_ids": [],
+      "sha256": "1b8e54685c26311c297fe6a81142f978ea848ca34553b9a3610ebd39304c434f"
+    },
+    {
+      "path": "outputs/musicgen-hf-smoke-001/results.jsonl",
+      "song_ids": [
+        5
+      ],
+      "official_test_ids": [],
+      "sha256": "20f3f3b39fcdd7fdd71e00284b6230c0ce66e55d60064ab8493772d7176cc4cd"
+    },
+    {
+      "path": "outputs/musicgen-pilot-extra-001/results.json",
+      "song_ids": [
+        14,
+        33
+      ],
+      "official_test_ids": [
+        14,
+        33
+      ],
+      "sha256": "41346afabee4520b7e372f951eddb177873ab34649a7fcda6a2ac80d9863a284"
+    },
+    {
+      "path": "outputs/yue2-score-pilot-001/results.jsonl",
+      "song_ids": [
+        5,
+        8,
+        20
+      ],
+      "official_test_ids": [],
+      "sha256": "46316bf51506d622036ee5f06f8b0c0e0073a8a40bb1ccd43f2201b5816d696e"
+    }
+  ],
+  "previously_evaluated_official_test_compositions": [
+    14,
+    33
+  ],
+  "official_test_excluding_known_prior_pilot": [
+    7,
+    26,
+    35,
+    53,
+    63,
+    66
+  ],
+  "discarded_interrupted_training_tails": [
+    {
+      "path": "outputs/musicgen-full-labels-4000-001/interrupted_metrics_1796347058.jsonl",
+      "steps": [
+        2401,
+        2402,
+        2403,
+        2404
+      ],
+      "draws": 64,
+      "all_draws_in_training_partition": true,
+      "sha256": "4551d7ac144378e6c70415d1a00a31f74d7a54350663ed4cccff3fda1f4eaa62"
+    }
+  ],
+  "committed_trajectory_optimizer_steps": 4000,
+  "committed_trajectory_draws": 64000,
+  "extra_discarded_tail_draws": 64,
+  "scope": "Known current-project historical evaluation records; no claim about foundation-model pretraining or globally untouched data",
+  "analysis_policy": "Keep complete eight-composition test gate; additional six-composition stratum excludes known earlier pilot cases. Inventory made without reading current full-run test scores."
+}

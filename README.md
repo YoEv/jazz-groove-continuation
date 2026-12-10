@@ -1,51 +1,148 @@
 # Jazz Groove Continuation
 
-Train a model on 15-second jazz rhythm-section excerpts. A musician writes a five-second drum-and-bass opening in Ableton. A lightweight model generates ten more seconds of drums and bass for the musician to improvise piano over.
+**Five seconds of drums and bass in, ten seconds of new accompaniment out.**
+This repository contains the completed MusicGen teacher/student experiment,
+its ablation recipes, evaluation artifacts, and the local WAV service for a
+Max for Live interface. The selected deployment model is **KD200**, a native
+MusicGen Small student trained with guidance from an adapted Large teacher.
 
-## Dataset
+| Start here | Link |
+|---|---|
+| Compare all eight conditions and their beat scores | [Experiment website](https://jazz-groove-continuation-study.evevstudio.chatgpt.site/) |
+| Compare temperatures 1.00 and 0.90 on additional tunes | [Generalization examples](https://jazz-groove-continuation-study.evevstudio.chatgpt.site/generalization/) |
+| Download the selected weights | [KD200 on Hugging Face](https://huggingface.co/Dev4IC/jazz-groove-small-kd200) |
+| Rebuild data, train, distill, export, and evaluate | [Reproduction guide](docs/REPRODUCING.md) |
+| Website contents and interpretation | [Website guide](docs/WEBSITE.md) |
+| Controls and measured results | [Ablation study](docs/ABLATIONS.md) |
+| Model dimensions, losses, and data boundaries | [Architecture](docs/ARCHITECTURE.md) |
+| HTTP and Max for Live integration | [Student interface](STUDENT_INTERFACE.md) |
 
-| Corpus | Scale | Scores and tracks | Use |
-| --- | --- | --- | --- |
-| [JazzSAMBA](https://doi.org/10.5281/zenodo.22943963) | 76 standards, multiple takes | Recorded drum and bass stems, timed bar/chord charts, MIDI. Captured drum MIDI on asynchronous sessions. Bass MIDI comes from automatic transcription. | Primary corpus |
-| [Jazz Trio Database](https://www.repository.cam.ac.uk/items/cf8f6655-2f15-49e7-a08b-ba258d3c63b1) | 44.5 hours | Bass and drum onset annotations, piano MIDI, and [request-access separated audio](https://zenodo.org/records/13828030) | Larger source for onset-only experiments |
-| [FiloBass](https://doi.org/10.5281/zenodo.10069709) | 48 tracks | MusicXML bass scores, aligned MIDI and bass audio | Reference for bass transcription checks |
+## Architecture
 
-JazzSAMBA is the best fit among the sources checked for paired rhythm-section tracks and chart annotations. Its charts describe harmony and form. They do not provide a complete hand-engraved drum-and-bass score. Review the corpus terms before acquiring recordings or using them for training.
+![Training and inference architecture](docs/figures/architecture.svg)
 
-## Pipeline
+The final student uses MusicGen Small's original 24-layer decoder, frozen T5
+text conditioning, and frozen 32 kHz EnCodec. Rank-8 LoRA adapters learn from
+recorded continuation tokens and the Large teacher's token distributions.
+At deployment, LoRA is merged and the Large teacher is unnecessary. The output
+is mono audio; the separate-stem teacher is an ablation condition.
 
-1. Read the corpus catalog and choose aligned drum and bass takes with usable beat grids. Keep independent file references for the stems, transcriptions and score or chart. Exclude other instruments. Split by composition before windowing so alternate takes of a standard stay together.
-2. Extract downbeat-start 15-second windows. Use the first five seconds as conditioning and the final ten as observed continuation. Retain original event timing and beat alignment. Carry over event provenance, pitch or drum note, duration and velocity where available. Clip note tails at the window end during export and preserve carry-in notes separately if needed for audio rendering.
-3. Run the labeler on normalized excerpts. It produces a metrical division for each event, a continuous expectancy score per future time bin and contribution weights for the seed intervals that support each score. Keep measured events and derived labels distinct.
-4. Compare two experiments on the same split. Adapt YuE2 on the continuation task for the fine-tuning arm. Use YuE2 as a teacher and train a compact student for the knowledge-distillation arm. Use a shared drum-and-bass representation for student supervision. Confirm the teacher's conditioning interface and output alignment in a pilot before choosing audio tokens, transcribed note events, or compatible logits for distillation. Fine-tuning changes the model's behavior. The lightweight deployment target is the student.
-5. Compare against looping the seed. On held-out songs measure onset agreement and tempo/pulse continuity, then listen for playable drum/bass interaction. Record time to generate ten seconds and test piano improvisation over the result in Ableton.
+The distillation teacher is the **mixed-output teacher continued for 200 steps
+with the same losses**. The next-onset teacher is a separate experimental arm.
 
-The labeler and YAML configurations are included. Corpus-specific extraction, the YuE2 training adapters and the Ableton device are implementation stages.
+## Download and generate
 
-## Label definitions
+Use Python 3.11 or 3.12. Install the PyTorch build for your device first; the
+tested Apple MPS path uses PyTorch 2.11. Transformers is pinned to 4.57.6.
 
-- **Attribution.** Project each recent seed inter-onset interval forward from its right-hand onset. Sum its Gaussian contributions at each candidate time, then normalize across interval terms. The weights describe the contribution to this timing model. They are inspired by [Desain's decomposable expectancy curves](https://doi.org/10.2307/40285564), not listener ratings or neural-model attention.
-- **Division.** Map events to the nearest beat-grid positions for quarter-beat divisions, including straight eighths, triplets and sixteenths. Retain signed offset and label events beyond tolerance as off-grid. Observed continuation beat annotations are supervision only.
-- **Dynamic expectancy.** Sum the interval projections using seed onsets only and normalize by the strongest candidate. Assign confirmation, omission, surprise or neutral at candidate bins by comparing the score with observed continuation onsets. These scores are proxies for expectancy. The labeler uses interval projection inspired by Desain and past-context prediction motivated by [Smith and Honing](https://pure.uva.nl/ws/files/4349178/62444_297302.pdf). It projects timing at multiple future positions and does not implement their original wavelet algorithm.
-
-## Run labeling
-
-Install PyYAML, then run from the repository root.
-
-```sh
-python3 -m pip install PyYAML
-python3 label_data.py configs/experiment.yaml
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install 'torch>=2.11'
+python -m pip install -r requirements.txt
+python scripts/download_model.py
+python serve_student.py --model checkpoints/kd200 --device cuda --temperature 1.0
 ```
 
-Normalize corpus records to JSON Lines at the configured input path. Each line is an object with `window_id`, `song_id`, `split` (train, validation or test), and `events`, a list of objects with unique `id`, `instrument` (drums or bass) and `onset_s` relative to the window start. Event fields such as `pitch`, `duration_s`, `velocity` and `provenance` pass through. Add strictly increasing `beats_s` covering the window and `downbeats_s` from the same performance grid. Include the next beat at or beyond the right edge if available. Extra reference-path fields are preserved. Store paths relative to the repo root in local manifests. YAML holds all experiment knobs and path references. Data, labels, model weights and outputs are local artifacts.
+For Apple Silicon:
 
-## Nine-day plan
+```bash
+PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.65 PYTORCH_MPS_LOW_WATERMARK_RATIO=0.40 \
+python serve_student.py --model checkpoints/kd200 --device mps --temperature 0.9
+```
 
-| Days | Milestone |
-| --- | --- |
-| 1–2 | Confirm corpus terms and usable takes. Map stem, chart and MIDI paths, group by song, export aligned 15-second windows. |
-| 3 | Generate the three labels. Inspect swing subdivisions, timing offsets and attribution on several windows. |
-| 4 | Test YuE2 on seed/continuation pairs and verify the representation and teacher compatibility. |
-| 5–6 | Run fine-tuning and KD pilots, then compare held-out results with the seed-loop baseline. |
-| 7–8 | Connect student inference to Ableton and test piano improvisation. |
-| 9 | Complete evaluation, demo and shared writing. |
+Use `--device cpu` for CPU inference. The server binds to `127.0.0.1:8765`.
+It accepts an exactly five-second WAV and returns only the ten-second continuation:
+
+```bash
+curl --fail-with-body http://127.0.0.1:8765/health
+curl --fail-with-body --max-time 120 -H 'Content-Type: audio/wav' \
+  --data-binary @release/validation/08-blue_skies-preferred-000092--seed.wav \
+  'http://127.0.0.1:8765/generate?seed=42' --output continuation.wav
+```
+
+The downloader pins revision `3a706457348d21e1ba11adf2b8143f63d2162eb0` and
+downloads one standalone FP16 model with its processor/configuration files.
+Merged weights: 1,178,059,340 bytes. Decoder: 419,584,000 parameters.
+Earlier project checkpoints are unnecessary. Launching the service without
+`--model` also defaults to this pinned KD200 release.
+
+## Data and music included here
+
+The only source corpus for the final experiment is
+[JazzSAMBA](https://zenodo.org/records/22943963), by Phillip Long and contributors.
+Its official composition split is frozen before extracting overlapping windows:
+
+| Partition | Compositions | 15-second windows, one-second stride |
+|---|---:|---:|
+| Train | 60 | 45,915 |
+| Validation | 8 | 5,991 |
+| Test | 8 | 4,881 |
+
+Alternate takes stay together. Adjacent windows overlap by 14 seconds. Training
+conditions on the first five seconds and applies token losses to the final ten.
+Charts and MIDI supervise losses; future labels do not enter model conditioning.
+
+The compact release retains **one validation input set**: eight five-second
+recorded mixes, one per validation composition. The 24 fixed validation IDs
+used for codec NLL are also included as metadata. These are two selections
+within the same validation partition. Full recordings, training data, codec
+caches, and intermediate weights are downloaded or rebuilt when needed.
+
+- [Validation inputs and selections](release/validation/)
+- [Generated music](release/generation/): eight validation KD200 clips and twelve
+  additional KD200 clips, six tunes at two temperatures. Each includes the
+  five-second recorded opening followed by ten generated seconds.
+- [Audio manifest](release/manifest.json): SHA-256, title, source split,
+  temperature, and source URL. The additional tunes include three training
+  demonstrations and three held-out examples.
+- [Per-clip scores](release/results/): all eight model conditions. Other ablation
+  audio remains on the website and can be downloaded for detector rescoring.
+
+```bash
+python scripts/verify_release.py
+python scripts/summarize_results.py
+```
+
+## Results and limits
+
+At temperature 1.00, KD200's full-continuation beat F1 averages **0.544** across
+eight validation clips, versus **0.483** for matched Small continued training.
+The paired bootstrap interval for this difference includes zero. KD200 is the
+selected deployment model; it does not lead every metric or tune.
+
+On the same three additional held-out tunes, changing temperature from 1.00 to
+0.90 raises KD200's mean full-continuation F1 from **0.500 to 0.698**, and the
+next-onset teacher's from **0.581 to 0.906**. Individual tunes respond differently.
+Beat This! estimates beats; these scores do not establish musical quality,
+bass correctness, timbre, or usefulness in live performance.
+
+The study audio uses the historical BF16 adapter path. The standalone release
+merges LoRA in FP16, so fresh outputs can differ. Seeds, temperature, dtype,
+batching, and hardware matter when comparing generations.
+
+## Repository map
+
+```text
+scripts/                  portable download, reproduction, scoring, verification
+training/                 data readers, labels, LoRA, codec sampling, losses
+ops/train_musicgen_dual_stem_teacher.py  final stem/mix/student trainer
+train_musicgen_full.py    uniform/rhythm-weighted Large trainer
+serve_student.py         KD200 local HTTP service
+release/                 validation inputs, generated music, measured scores
+docs/                    architecture, ablations, reproduction, historical README
+sites/public-groove-study/dist/  local website snapshot, when present
+```
+
+Earlier RL, observer, and reduced-layer student investigations remain in the
+research history. They are not required to reproduce KD200. The
+[previous README](docs/HISTORICAL_README.md) records earlier progress; its
+relative links refer to the original repository root.
+
+## Attribution and terms
+
+MusicGen weights and the selected derived checkpoint use
+[CC BY-NC 4.0](https://huggingface.co/Dev4IC/jazz-groove-small-kd200).
+Keep the [JazzSAMBA notice](release/JazzSAMBA-NOTICE.txt) with redistributed
+recordings. Derived MIDI and debleeded audio are estimates. This repository
+does not replace upstream model or dataset terms.

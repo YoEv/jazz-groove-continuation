@@ -1,0 +1,103 @@
+data:
+  corpus: JazzSAMBA
+  catalog_compositions: 76
+  protocols:
+  - async
+  - sync
+  takes:
+  - preferred
+  - alternate
+  window_seconds: 15
+  seed_seconds: 5
+  continuation_seconds: 10
+  stride_seconds: 1
+  downbeat_aligned: false
+  windows_per_song_limit: null
+  split_policy: official_composition_lists_before_windowing
+  require_disjoint_source_audio_hashes_across_splits: true
+  expected_split_compositions:
+    train: 60
+    validation: 8
+    test: 8
+  manifest_root: artifacts/full-corpus-stride1
+  overlapping_audio_storage: source_FLAC_sample_offset_references
+labels:
+  version: literature-rhythm-v4
+  method_audit: LABEL_METHOD_AUDIT.md
+  stored_as: per_window_compressed_npz
+  observed_notes:
+  - onset
+  - instrument
+  - pitch
+  - clipped_duration
+  - velocity
+  - provenance
+  chart_supervision_only:
+  - division
+  - signed_microtiming
+  - quarter_note_bpm
+  desain:
+    implicit_interval_pairs: all_among_12_recent_onset_groups
+    ratio_limit: 4
+    preferred_pair_duration_seconds: 0.6
+    ratio_width_fraction: 0.12
+    parameter_status: explicit_task_adaptation_within_published_framework
+  cwt:
+    input: isolated_five_second_seed_onsets
+    sample_rate_hz: 200
+    voices_per_octave: 16
+    angular_omega0: 6.2
+    source_kernel: Smith_Honing_2008b
+    ridge_presence_and_tempo_weighting: Smith_Honing_2008a
+  dynamic:
+    method: PIPPET_Cannon_2021
+    integration_seconds: 0.001
+    output_bin_seconds: 0.02
+    phase_noise: 0.02
+    template: fit_from_seed_only
+    probability: local_constant_hazard_approximation
+  missing_midi_policy: retain_audio_mask_rhythm_weighting_and_record_missingness
+model:
+  name: facebook/musicgen-large
+  revision: 15ccdc92099879e47b6da12c350cdb71d4eab3ca
+  frozen:
+  - backbone
+  - audio_codec
+  - text_encoder
+  trainable: decoder_LoRA
+  rank: 8
+  alpha: 16
+  adapter_dropout: 0.05
+  backbone_dropout: 0
+training:
+  optimizer_updates: 4000
+  precision: bfloat16
+  learning_rate: 1.0e-05
+  betas:
+  - 0.9
+  - 0.95
+  weight_decay: 0.01
+  warmup_updates: 100
+  cosine_min_lr_ratio: 0.1
+  gradient_clip: 1
+  measured_micro_batch: 8
+  gradient_accumulation: 1
+  increase_accumulation_if_needed_to_cover_all_windows: true
+  batch_evidence: optional local batch-fit receipt
+  sampler: shuffle_all_training_windows_repeat_only_after_full_pass
+  conditioning_dropout: 0.1
+  null_condition: official_zero_encoder_hidden_and_attention_mask
+  objective: literature_label_weighted_continuation_CE_plus_frozen_original_KL
+  reference_kl_coefficient: 0.1
+  rl_updates: 0
+  validate_every_updates: 200
+  checkpoint_every_updates: 100
+  output: outputs/musicgen-full-labels-4000-001
+acceptance:
+  require_no_validation_composition_nll_regression: true
+  compare_original_final4000_and_selected_best: true
+  test_only_after_selection_frozen: true
+  final_evaluation: entire_heldout_recordings_at_15_second_nonoverlap_stride
+  listening_review_required: true
+  automatically_activate_adapter: false
+  fallback: unchanged_original_musicgen

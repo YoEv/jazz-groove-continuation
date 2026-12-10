@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="790" viewBox="0 0 1200 790" role="img" aria-labelledby="title desc">
+<title id="title">Jazz Groove Continuation architecture</title>
+<desc id="desc">JazzSAMBA supplies seed audio and supervised targets. A trained Large teacher guides native Small. Only the merged KD200 student is used for inference.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#316759"/></marker></defs>
+<rect width="1200" height="790" fill="#f6f8f5"/>
+<g font-family="Arial, sans-serif" fill="#203b33">
+<text x="48" y="48" font-size="27" font-weight="700">Jazz Groove Continuation</text>
+<text x="48" y="78" font-size="17">Teacher adaptation → native Small distillation → local audio continuation</text>
+<rect x="48" y="115" width="320" height="110" rx="12" fill="#ffffff" stroke="#9bb7aa"/>
+<text x="66" y="145" font-size="18" font-weight="700">JazzSAMBA</text>
+<text x="66" y="172" font-size="15">Split by composition, then window</text>
+<text x="66" y="195" font-size="15">15 s = 5 s seed + 10 s target</text>
+<rect x="420" y="115" width="330" height="110" rx="12" fill="#ffffff" stroke="#9bb7aa"/>
+<text x="438" y="145" font-size="18" font-weight="700">Frozen audio / text encoders</text>
+<text x="438" y="172" font-size="15">EnCodec: 4 × 250 seed tokens</text>
+<text x="438" y="195" font-size="15">Genre caption → T5 text context</text>
+<rect x="800" y="115" width="350" height="110" rx="12" fill="#ffffff" stroke="#9bb7aa"/>
+<text x="818" y="145" font-size="18" font-weight="700">Loss supervision</text>
+<text x="818" y="172" font-size="15">Recorded continuation: 4 × 500</text>
+<text x="818" y="195" font-size="15">MIDI / charts → rhythm weights</text>
+<polyline points="368,170 420,170" fill="none" stroke="#316759" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="208,225 208,244 975,244 975,225" fill="none" stroke="#316759" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="48" y="285" width="320" height="145" rx="12" fill="#e8f1eb" stroke="#9bb7aa"/>
+<text x="66" y="315" font-size="18" font-weight="700">Large teacher</text>
+<text x="66" y="342" font-size="15">48 layers · width 2048 · rank-8 LoRA</text>
+<text x="66" y="365" font-size="15">Mixed output: 3200 steps</text>
+<text x="66" y="388" font-size="15">Same-loss continuation: +200</text>
+<rect x="420" y="285" width="330" height="145" rx="12" fill="#e8f1eb" stroke="#9bb7aa"/>
+<text x="438" y="315" font-size="18" font-weight="700">Native Small student</text>
+<text x="438" y="342" font-size="15">24 layers · width 1024 · rank-8 LoRA</text>
+<text x="438" y="365" font-size="15">200 steps · paired data order</text>
+<text x="438" y="388" font-size="15">Frozen teacher KL: 0.25, T = 2</text>
+<rect x="800" y="285" width="350" height="145" rx="12" fill="#ffffff" stroke="#9bb7aa"/>
+<text x="818" y="315" font-size="18" font-weight="700">Shared training losses</text>
+<text x="818" y="342" font-size="15">Rhythm-weighted continuation CE</text>
+<text x="818" y="365" font-size="15">0.1 KL to pretrained model</text>
+<text x="818" y="388" font-size="15">Intermittent 0.1 loudness loss</text>
+<polyline points="500,225 500,260 208,260 208,285" fill="none" stroke="#316759" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="585,225 585,285" fill="none" stroke="#316759" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="368,358 420,358" fill="none" stroke="#316759" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="975,225 975,285" fill="none" stroke="#316759" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="800,358 750,358" fill="none" stroke="#316759" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="48" y="471" font-size="15">Next-onset and separate-stem teachers are ablations; they are not the teacher lineage used for KD200.</text>
+<path d="M48,500 H1150" stroke="#b6c8bc"/>
+<text x="48" y="540" font-size="22" font-weight="700">Deployment · KD200 only</text>
+<rect x="48" y="570" width="245" height="120" rx="12" fill="#ffffff" stroke="#9bb7aa"/>
+<text x="66" y="600" font-size="18" font-weight="700">5-second recorded mix</text>
+<text x="66" y="627" font-size="15">32 kHz mono input</text>
+<text x="66" y="650" font-size="15">Encode with frozen EnCodec</text>
+<rect x="355" y="570" width="370" height="120" rx="12" fill="#ffffff" stroke="#9bb7aa"/>
+<text x="373" y="600" font-size="18" font-weight="700">Merged FP16 MusicGen Small</text>
+<text x="373" y="627" font-size="15">Generate 500 new codec frames</text>
+<text x="373" y="650" font-size="15">Temperature 1.00 / 0.90 · fixed seed</text>
+<rect x="790" y="570" width="360" height="120" rx="12" fill="#ffffff" stroke="#9bb7aa"/>
+<text x="808" y="600" font-size="18" font-weight="700">10-second continuation WAV</text>
+<text x="808" y="627" font-size="15">Frozen EnCodec decodes audio</text>
+<text x="808" y="650" font-size="15">Local Python → Max for Live</text>
+<polyline points="293,630 355,630" fill="none" stroke="#316759" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="725,630 790,630" fill="none" stroke="#316759" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="585,430 585,455 770,455 770,554 540,554 540,570" fill="none" stroke="#316759" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="48" y="744" font-size="15">Training targets and future chart/MIDI labels supervise losses; they never enter inference conditioning.</text>
+</g></svg>

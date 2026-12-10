@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Blue Skies",
+    "window_id": "08-blue_skies-preferred-000092",
+    "seed_path": "release/validation/08-blue_skies-preferred-000092--seed.wav"
+  },
+  {
+    "title": "Au Privave",
+    "window_id": "05-au_privave-preferred-000055",
+    "seed_path": "release/validation/05-au_privave-preferred-000055--seed.wav"
+  },
+  {
+    "title": "Impressions",
+    "window_id": "20-impressions-preferred-000051",
+    "seed_path": "release/validation/20-impressions-preferred-000051--seed.wav"
+  },
+  {
+    "title": "Long Ago",
+    "window_id": "24-long_ago-preferred-000079",
+    "seed_path": "release/validation/24-long_ago-preferred-000079--seed.wav"
+  },
+  {
+    "title": "Stompin’ at the Savoy",
+    "window_id": "40-stompin_at_the_savoy-preferred-000086",
+    "seed_path": "release/validation/40-stompin_at_the_savoy-preferred-000086--seed.wav"
+  },
+  {
+    "title": "Chega de Saudade",
+    "window_id": "57-chega_de_saudade-preferred-000148",
+    "seed_path": "release/validation/57-chega_de_saudade-preferred-000148--seed.wav"
+  },
+  {
+    "title": "In a Sentimental Mood",
+    "window_id": "60-in_a_sentimental_mood-preferred-000170",
+    "seed_path": "release/validation/60-in_a_sentimental_mood-preferred-000170--seed.wav"
+  },
+  {
+    "title": "On Green Dolphin Street",
+    "window_id": "67-on_green_dolphin_street-preferred-000061",
+    "seed_path": "release/validation/67-on_green_dolphin_street-preferred-000061--seed.wav"
+  }
+]

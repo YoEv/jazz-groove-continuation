@@ -1,0 +1,100 @@
+{
+  "validation": [
+    {
+      "window_id": "05-au_privave-preferred-000055",
+      "song_id": 5
+    },
+    {
+      "window_id": "05-au_privave-preferred-000165",
+      "song_id": 5
+    },
+    {
+      "window_id": "05-au_privave-alternate-000111",
+      "song_id": 5
+    },
+    {
+      "window_id": "08-blue_skies-preferred-000092",
+      "song_id": 8
+    },
+    {
+      "window_id": "08-blue_skies-preferred-000274",
+      "song_id": 8
+    },
+    {
+      "window_id": "08-blue_skies-alternate-000182",
+      "song_id": 8
+    },
+    {
+      "window_id": "20-impressions-preferred-000051",
+      "song_id": 20
+    },
+    {
+      "window_id": "20-impressions-preferred-000152",
+      "song_id": 20
+    },
+    {
+      "window_id": "20-impressions-alternate-000102",
+      "song_id": 20
+    },
+    {
+      "window_id": "24-long_ago-preferred-000079",
+      "song_id": 24
+    },
+    {
+      "window_id": "24-long_ago-preferred-000238",
+      "song_id": 24
+    },
+    {
+      "window_id": "24-long_ago-alternate-000158",
+      "song_id": 24
+    },
+    {
+      "window_id": "40-stompin_at_the_savoy-preferred-000086",
+      "song_id": 40
+    },
+    {
+      "window_id": "40-stompin_at_the_savoy-preferred-000257",
+      "song_id": 40
+    },
+    {
+      "window_id": "40-stompin_at_the_savoy-alternate-000172",
+      "song_id": 40
+    },
+    {
+      "window_id": "57-chega_de_saudade-preferred-000148",
+      "song_id": 57
+    },
+    {
+      "window_id": "57-chega_de_saudade-preferred-000442",
+      "song_id": 57
+    },
+    {
+      "window_id": "57-chega_de_saudade-alternate-000311",
+      "song_id": 57
+    },
+    {
+      "window_id": "60-in_a_sentimental_mood-preferred-000170",
+      "song_id": 60
+    },
+    {
+      "window_id": "60-in_a_sentimental_mood-preferred-000511",
+      "song_id": 60
+    },
+    {
+      "window_id": "60-in_a_sentimental_mood-alternate-000341",
+      "song_id": 60
+    },
+    {
+      "window_id": "67-on_green_dolphin_street-preferred-000061",
+      "song_id": 67
+    },
+    {
+      "window_id": "67-on_green_dolphin_street-preferred-000182",
+      "song_id": 67
+    },
+    {
+      "window_id": "67-on_green_dolphin_street-alternate-000130",
+      "song_id": 67
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Inference and local audio/data tooling. Install a suitable torch build first.
+transformers==4.57.6
+huggingface_hub>=0.36,<1
+safetensors>=0.6
+sentencepiece>=0.2
+numpy>=1.26,<3
+scipy>=1.12,<2
+soundfile>=0.12,<1
+PyYAML>=6,<7
+pretty_midi>=0.2.10,<0.3
+requests>=2.32,<3
